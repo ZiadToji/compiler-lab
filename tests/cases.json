@@ -1,0 +1,22 @@
+[
+ {"id":"V01","file":"V01_for_main.c","phase":"valid","comment":"Main wrapper, precedence, loop-local declaration, increment, return, propagation and folding.","runtime":{"variables":{"i#2":3,"sum#1":17},"return":17},"optimizations":["Constant folding","Constant propagation"]},
+ {"id":"V02","file":"V02_float.c","phase":"valid","comment":"Float literal formats, int widening, parenthesized expressions, assignment initialization and update, comments.","runtime":{"variables":{"i#1":3,"total#2":3.0},"return":null}},
+ {"id":"V03","file":"V03_scope.c","phase":"valid","comment":"Shadowing, nested blocks and loops, decrement, negative C-style integer division/remainder.","runtime":{"variables":{"x#1":-2,"x#2":5,"i#3":0,"j#4":1},"return":null}},
+ {"id":"V04","file":"V04_optimization.c","phase":"valid","comment":"Constant reassignment and propagation within blocks; no propagation across loop back edge.","runtime":{"variables":{"x#1":8,"y#2":24,"i#3":2},"return":null},"optimizations":["Constant folding","Constant propagation"]},
+ {"id":"V05","file":"V05_precedence.c","phase":"valid","comment":"Left associativity of division/subtraction, unary minus, exponent literal and widening.","runtime":{"variables":{"a#1":2,"b#2":5,"f#3":2.5},"return":null}},
+ {"id":"S01","file":"S01_missing_semicolon.c","phase":"syntax","category":"UNEXPECTED_TOKEN","line":2,"column":1,"comment":"Missing declaration terminator; parser identifies next keyword."},
+ {"id":"S02","file":"S02_parenthesis.c","phase":"syntax","category":"UNEXPECTED_TOKEN","line":1,"column":15,"comment":"Missing closing parenthesis before semicolon."},
+ {"id":"S03","file":"S03_loop_header.c","phase":"syntax","category":"UNEXPECTED_TOKEN","line":2,"column":17,"comment":"Missing separator between condition and update."},
+ {"id":"S04","file":"S04_unmatched_brace.c","phase":"syntax","category":"UNEXPECTED_TOKEN","line":3,"column":1,"comment":"Unclosed loop block; unexpected EOF."},
+ {"id":"M01","file":"M01_undeclared.c","phase":"semantic","category":"UNDECLARED_VARIABLE","line":2,"column":5,"comment":"Assignment target is unresolved."},
+ {"id":"M02","file":"M02_duplicate.c","phase":"semantic","category":"DUPLICATE_DECLARATION","line":2,"column":7,"comment":"Same-scope duplicate rejected even if type differs."},
+ {"id":"M03","file":"M03_narrowing.c","phase":"semantic","category":"TYPE_MISMATCH","line":2,"column":5,"comment":"Narrowing float to int is intentionally forbidden."},
+ {"id":"M04","file":"M04_modulo.c","phase":"semantic","category":"INVALID_OPERAND","line":2,"column":7,"comment":"Modulo requires two integer operands."},
+ {"id":"M05","file":"M05_condition.c","phase":"semantic","category":"INVALID_CONDITION","line":2,"column":13,"comment":"Numeric-only for condition parses but fails Boolean semantic rule."},
+ {"id":"M06","file":"M06_scope.c","phase":"semantic","category":"UNDECLARED_VARIABLE","line":2,"column":1,"comment":"Loop initializer variable is invisible after loop scope."},
+ {"id":"M07","file":"M07_zero.c","phase":"semantic","category":"DIVISION_BY_ZERO","line":1,"column":11,"comment":"Literal zero divisor rejected at operator."},
+ {"id":"L01","file":"L01_invalid_character.c","phase":"lexical","category":"INVALID_CHARACTER","line":1,"column":11,"comment":"Unsupported character; scanner recovers and parser is blocked."},
+ {"id":"L02","file":"L02_malformed_number.c","phase":"lexical","category":"MALFORMED_CONSTANT","line":1,"column":11,"comment":"Malformed floating constant is a single lexical error."},
+ {"id":"L03","file":"L03_unclosed_comment.c","phase":"lexical","category":"UNTERMINATED_COMMENT","line":2,"column":1,"comment":"Unclosed block comment identified at opening delimiter."},
+ {"id":"L04","file":"L04_bad_exponent.c","phase":"lexical","category":"MALFORMED_CONSTANT","line":1,"column":11,"comment":"Exponent missing digits."}
+]
