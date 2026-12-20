@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compiler Lab | CCS3202</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+  <div class="identity"><div class="logo" aria-hidden="true">{ }</div><div><h1>Compiler Lab</h1><p>CCS3202 · Systems Programming</p></div></div>
+  <div class="header-actions"><button id="download" class="subtle" disabled>Export results</button><button id="run" class="primary">▶ &nbsp; Analyze program</button></div>
+</header>
+<main>
+  <section class="pipeline" aria-label="Compiler stages" id="stages"></section>
+  <div class="workspace">
+    <section class="editor-panel card">
+      <div class="panel-heading"><div><h2>Source program</h2><p id="filename">editor.c</p></div><span class="file-label">C subset</span></div>
+      <div class="editor-toolbar"><label class="load">Open .c file<input type="file" id="file" accept=".c,.txt,text/plain"></label><select id="examples" aria-label="Load example"><option value="">Choose sample program…</option></select></div>
+      <textarea id="source" aria-label="C source code editor" spellcheck="false" autocapitalize="off" autocomplete="off">int main() {
+    int sum = 2 + 3 * 4;
+
+    for (int i = 0; i &lt; 3; i++) {
+        sum = sum + i;
+    }
+
+    return sum;
+}</textarea>
+      <div class="editor-footer"><span id="source-info"></span><button class="subtle" id="clear">Clear source</button></div>
+    </section>
+    <section class="results-panel card">
+      <div class="panel-heading"><div><h2>Analysis results</h2><p id="run-summary" role="status" aria-live="polite">Run analysis to inspect each compiler phase.</p></div><span id="overall" class="badge neutral">Ready</span></div>
+      <nav id="tabs" aria-label="Result views" role="tablist"></nav>
+      <div id="view" class="result-view" role="tabpanel" tabindex="0"><div class="empty">Analyze the source program to see tokens, derivation, diagnostics and intermediate code.</div></div>
+    </section>
+  </div>
+  <footer>Local simulator · No source code leaves this computer. &nbsp; <button id="grammar" class="link">View implemented CFG</button></footer>
+</main>
+<script src="/app.js" defer></script>
+</body></html>
